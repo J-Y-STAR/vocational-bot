@@ -1,0 +1,9 @@
+# vocational-bot
+
+__pycache__/
+*.pyc
+.env
+D:/vocational-bot-data/
+D:/vocational-reports/
+*.db
+backups/
