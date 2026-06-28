@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>专科出路报告 — {{ profile.province }} {{ profile.category }} {{ profile.score }}分</title>
+<style>
+/* ============================================================
+   移动端优先 — 基础尺寸 375px
+   配色变量: --primary #1A3A5C, --accent #D97706,
+             --trust #059669, --warn #CA8A04, --risk #DC2626
+   ============================================================ */
+:root {
+  --primary: #1A3A5C;
+  --primary-light: #234B74;
+  --primary-bg: #F0F4F8;
+  --accent: #D97706;
+  --accent-light: #FEF3C7;
+  --trust: #059669;
+  --trust-light: #D1FAE5;
+  --warn: #CA8A04;
+  --warn-light: #FEF9C3;
+  --risk: #DC2626;
+  --risk-light: #FEE2E2;
+  --text: #1F2937;
+  --text-secondary: #6B7280;
+  --text-muted: #9CA3AF;
+  --bg: #F9FAFB;
+  --card-bg: #FFFFFF;
+  --border: #E5E7EB;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.04);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "SF Mono", "Fira Code", "Consolas", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 0 40px;
+}
+
+/* ── 报告头部 ── */
+.report-header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: #FFFFFF;
+  padding: 24px 16px 20px;
+  position: relative;
+  overflow: hidden;
+}
+.report-header::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 60%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.report-header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+}
+.report-header .subtitle {
+  font-size: 13px;
+  opacity: 0.85;
+  font-weight: 400;
+}
+.report-header .badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.report-header .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255,255,255,0.18);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.report-header .generated-at {
+  font-size: 11px;
+  opacity: 0.65;
+  margin-top: 10px;
+}
+
+/* ── 区块标题 ── */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary);
+  padding: 20px 16px 10px;
+}
+.section-title .icon {
+  font-size: 20px;
+}
+.section-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0 16px;
+}
+
+/* ── 卡片容器 ── */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin: 10px 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+/* ── 六区块学校卡片 ── */
+.school-card {
+  margin: 10px 12px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  overflow: hidden;
+}
+
+/* 区块A: 头部 */
+.school-card-header {
+  padding: 14px 14px 12px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.school-card-header .school-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+.school-card-header .tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+}
+.tag-tier-优选 { background: var(--trust-light); color: var(--trust); }
+.tag-tier-稳妥 { background: var(--warn-light); color: var(--warn); }
+.tag-tier-保障 { background: #E0E7FF; color: #4338CA; }
+.tag-shuanggao { background: var(--accent-light); color: var(--accent); }
+.tag-nature { background: var(--primary-bg); color: var(--primary); }
+.tag-prob { background: #E0F2FE; color: #0369A1; font-family: var(--font-mono); }
+.school-card-header .meta-line {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 6px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.school-card-header .meta-line span { white-space: nowrap; }
+
+/* 区块B-F: 通用 */
+.school-card-section {
+  padding: 12px 14px;
+  border-bottom: 1px solid #F3F4F6;
+}
+.school-card-section:last-child { border-bottom: none; }
+.school-card-section .sec-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.school-card-section .sec-icon {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  border-radius: 4px;
+}
+.sec-icon-employment { background: var(--trust-light); }
+.sec-icon-upskill   { background: #E0E7FF; }
+.sec-icon-intern    { background: var(--warn-light); }
+.sec-icon-path      { background: var(--accent-light); }
+.sec-icon-admit     { background: var(--risk-light); }
+
+/* 数据行 */
+.data-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.data-item {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.data-label { color: var(--text-muted); flex-shrink: 0; }
+.data-value { color: var(--text); font-weight: 500; }
+.data-value.highlight { color: var(--trust); font-weight: 700; font-size: 15px; }
+.data-value.warn     { color: var(--warn); }
+.data-value.risk     { color: var(--risk); }
+
+/* 雇主标签 */
+.employer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+.employer-tag {
+  font-size: 11px;
+  background: #F3F4F6;
+  color: var(--text-secondary);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-weight: 500;
+}
+
+/* 列表子项 */
+.sub-item {
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 3px 0 3px 16px;
+  position: relative;
+  line-height: 1.5;
+}
+.sub-item::before {
+  content: "•";
+  position: absolute;
+  left: 4px;
+  color: var(--text-muted);
+}
+
+/* ── 全景图区域 ── */
+.panorama-grid {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.panorama-grid::-webkit-scrollbar { display: none; }
+.panorama-card {
+  flex: 0 0 auto;
+  min-width: 100px;
+  max-width: 130px;
+  background: var(--card-bg);
+  border-radius: var(--radius-sm);
+  padding: 14px 10px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.panorama-card .pan-icon { font-size: 28px; margin-bottom: 6px; }
+.panorama-card .pan-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 2px; }
+.panorama-card .pan-value { font-size: 20px; font-weight: 800; }
+.panorama-card .pan-value.upskill   { color: #4338CA; }
+.panorama-card .pan-value.employment { color: var(--trust); }
+.panorama-card .pan-value.enlist    { color: var(--accent); }
+.panorama-card .pan-detail {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* 时间线 */
+.timeline {
+  margin: 8px 16px 16px;
+  padding-left: 20px;
+  border-left: 2px solid var(--border);
+}
+.timeline-item {
+  position: relative;
+  padding: 6px 0 6px 14px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -27px;
+  top: 10px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px var(--primary);
+}
+.timeline-item .tl-year {
+  font-weight: 700;
+  color: var(--primary);
+  margin-right: 4px;
+}
+
+/* ── 总览卡片 ── */
+.overview-row {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+}
+.overview-card {
+  flex: 1;
+  background: var(--card-bg);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.overview-card .ov-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.overview-card .ov-list {
+  list-style: none;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.overview-card .ov-list li {
+  padding: 2px 0;
+  border-bottom: 1px solid #F9FAFB;
+}
+.overview-card .ov-list li:last-child { border-bottom: none; }
+
+/* ── 梯度分组标题 ── */
+.tier-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 16px 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.tier-header .tier-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.tier-优选 .tier-dot { background: var(--trust); }
+.tier-稳妥 .tier-dot { background: var(--warn); }
+.tier-保障 .tier-dot { background: #4338CA; }
+.tier-header .tier-count {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* ── 逆袭路径7步时间轴 ── */
+.path-steps {
+  margin: 0 16px 12px;
+}
+.path-step {
+  display: flex;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #F3F4F6;
+}
+.path-step:last-child { border-bottom: none; }
+.path-step-num {
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.path-step-content {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.path-step-content .path-title {
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+.path-step-content .path-desc {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* ── 倒班分析区域 ── */
+.shift-card {
+  margin: 10px 12px;
+  padding: 14px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+}
+.shift-card .shift-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.shift-card .shift-major {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+.shift-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.shift-badge.level-高危   { background: var(--risk-light); color: var(--risk); }
+.shift-badge.level-中高风险 { background: #FEF3C7; color: var(--warn); }
+.shift-badge.level-中低风险 { background: #FEF9C3; color: #A16207; }
+.shift-badge.level-低风险  { background: var(--trust-light); color: var(--trust); }
+.shift-detail {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ── 底部区域 ── */
+.report-footer {
+  margin: 20px 16px 0;
+  padding: 16px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+.report-footer h4 {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+.report-footer .meta-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 10px;
+  margin-bottom: 8px;
+}
+.report-footer .meta-label { color: var(--text-muted); }
+.report-footer .meta-value { color: var(--text-secondary); font-weight: 500; }
+.report-footer .disclaimer {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* 审查结果 */
+.audit-card {
+  margin: 10px 12px;
+  padding: 14px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 2px solid var(--warn);
+  background: var(--warn-light);
+  font-size: 12px;
+  color: #92400E;
+  line-height: 1.7;
+}
+.audit-card .audit-title {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+/* ── 响应式: 小屏无变化，大屏居中 ── */
+@media (min-width: 768px) {
+  body { max-width: 600px; padding-bottom: 60px; }
+}
+
+/* ── 打印样式 ── */
+@media print {
+  body { background: #fff; max-width: 100%; }
+  .card, .school-card, .shift-card, .report-footer, .audit-card,
+  .panorama-card, .overview-card { box-shadow: none; border: 1px solid #ccc; }
+  .report-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     1. 报告头部
+     ═══════════════════════════════════════════════════════════ -->
+<div class="report-header">
+  <h1>📋 专科出路报告</h1>
+  <div class="subtitle">
+    {{ profile.province }} · {{ profile.category }}
+    {% if profile.score %}· {{ profile.score }}分{% endif %}
+    {% if profile.rank_zk %}· 位次 {{ profile.rank_zk }}{% endif %}
+  </div>
+  <div class="badge-row">
+    {% if profile.subjects %}
+      {% for s in profile.subjects %}
+        <span class="badge">📚 {{ s }}</span>
+      {% endfor %}
+    {% endif %}
+    {% if profile.preferred_majors %}
+      {% for m in profile.preferred_majors[:3] %}
+        <span class="badge">🎯 {{ m }}</span>
+      {% endfor %}
+    {% endif %}
+    {% if profile.want_upskill and profile.want_upskill != '都可以' %}
+      <span class="badge">📖 专升本:{{ profile.want_upskill }}</span>
+    {% endif %}
+    {% if profile.want_enlist and profile.want_enlist != '否' %}
+      <span class="badge">🎖️ 参军:{{ profile.want_enlist }}</span>
+    {% endif %}
+  </div>
+  {% if metadata and metadata.generated_at %}
+  <div class="generated-at">生成时间: {{ metadata.generated_at }}</div>
+  {% endif %}
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     2. 出路全景图
+     ═══════════════════════════════════════════════════════════ -->
+{% if panorama %}
+<div class="section-title"><span class="icon">🗺️</span> 出路全景图</div>
+<div class="panorama-grid">
+  {# ── 专升本路径 ── #}
+  <div class="panorama-card">
+    <div class="pan-icon">📖</div>
+    <div class="pan-label">专升本</div>
+    <div class="pan-value upskill">{{ panorama.get('upskill_pct', '—') }}{% if panorama.get('upskill_pct') %}%{% endif %}</div>
+    <div class="pan-detail">省内升本率</div>
+  </div>
+
+  {# ── 直接就业路径 ── #}
+  <div class="panorama-card">
+    <div class="pan-icon">💼</div>
+    <div class="pan-label">直接就业</div>
+    <div class="pan-value employment">{{ panorama.get('employment_pct', '—') }}{% if panorama.get('employment_pct') %}%{% endif %}</div>
+    <div class="pan-detail">就业率</div>
+  </div>
+
+  {# ── 参军路径 ── #}
+  <div class="panorama-card">
+    <div class="pan-icon">🎖️</div>
+    <div class="pan-label">参军入伍</div>
+    <div class="pan-value enlist">
+      {% if panorama.get('enlist_path') %}
+        {% if panorama.enlist_path is mapping %}
+          {{ panorama.enlist_path.get('success_rate', '—') }}
+        {% else %}
+          {{ panorama.enlist_path }}
+        {% endif %}
+      {% else %}—{% endif %}
+    </div>
+    <div class="pan-detail">退役专升本/转业</div>
+  </div>
+</div>
+
+{# ── 时间线 ── #}
+{% if panorama.get('timeline') %}
+<div class="section-title"><span class="icon">📅</span> 里程碑时间线</div>
+<div class="timeline">
+  {% for item in panorama.timeline %}
+  <div class="timeline-item">
+    <span class="tl-year">{{ item.get('year', item.get('time', '')) }}</span>
+    {{ item.get('event', item.get('label', '')) }}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="section-divider"></div>
+{% endif %}
+
+<!-- ═══════════════════════════════════════════════════════════
+     3. 出路总览卡片
+     ═══════════════════════════════════════════════════════════ -->
+{% if top_schools %}
+<div class="section-title"><span class="icon">🏅</span> 出路总览</div>
+<div class="overview-row">
+  {# ── 专升本率 TOP3 ── #}
+  <div class="overview-card">
+    <div class="ov-title">📖 专升本率 TOP3</div>
+    <ul class="ov-list">
+      {% if top_schools.get('upskill_top3') %}
+        {% for s in top_schools.upskill_top3 %}
+        <li>
+          {{ s.get('school', s.get('name', '')) }}
+          {% set rate = s.get('zhuanshengben_rate', s.get('rate', s.get('upskill_rate', 0))) %}
+          {% if rate %}<span style="color:var(--trust);font-weight:700;"> {{ rate }}%</span>{% endif %}
+        </li>
+        {% endfor %}
+      {% else %}
+        <li style="color:var(--text-muted);">暂无数据</li>
+      {% endif %}
+    </ul>
+  </div>
+
+  {# ── 就业率 TOP3 ── #}
+  <div class="overview-card">
+    <div class="ov-title">💼 就业率 TOP3</div>
+    <ul class="ov-list">
+      {% if top_schools.get('employment_top3') %}
+        {% for s in top_schools.employment_top3 %}
+        <li>
+          {{ s.get('school', s.get('name', '')) }}
+          {% set rate = s.get('soe_employment_rate', s.get('employment_rate', s.get('rate', 0))) %}
+          {% if rate %}<span style="color:var(--trust);font-weight:700;"> {{ rate }}%</span>{% endif %}
+        </li>
+        {% endfor %}
+      {% else %}
+        <li style="color:var(--text-muted);">暂无数据</li>
+      {% endif %}
+    </ul>
+  </div>
+</div>
+<div class="section-divider"></div>
+{% endif %}
+
+<!-- ═══════════════════════════════════════════════════════════
+     4. 三级梯度分组院校列表
+     ═══════════════════════════════════════════════════════════ -->
+{% if tiers %}
+<div class="section-title"><span class="icon">🏫</span> 梯度院校匹配</div>
+
+{% for tier_name in ['优选', '稳妥', '保障'] %}
+  {% set school_list = tiers.get(tier_name, []) %}
+  {% if school_list %}
+    <div class="tier-header tier-{{ tier_name }}">
+      <span class="tier-dot"></span>
+      {{ tier_name }}梯度
+      <span class="tier-count">{{ school_list|length }}所</span>
+    </div>
+
+    {% for school in school_list %}
+    <!-- ═══════════ 学校卡片 ═══════════ -->
+    <div class="school-card">
+
+      {# ── 区块A: 头部 ── #}
+      <div class="school-card-header">
+        <div class="school-name">{{ school.get('school', school.get('name', '未知院校')) }}</div>
+        <div class="tag-row">
+          {% if school.get('tier_label') %}
+            <span class="tag tag-tier-{{ school.tier_label }}">{{ school.tier_label }}</span>
+          {% endif %}
+          {% if school.get('nature') %}
+            <span class="tag tag-nature">{{ school.nature }}</span>
+          {% endif %}
+          {% set vs = school.get('vocational_stats', {}) %}
+          {% if vs and (vs.get('zhuanshengben_rate', 0) > 50 or vs.get('soe_employment_rate', 0) > 50) %}
+            <span class="tag tag-shuanggao">双高</span>
+          {% endif %}
+          {% if school.get('probability') %}
+            <span class="tag tag-prob">录取概率 {{ school.probability }}%</span>
+          {% endif %}
+        </div>
+        <div class="meta-line">
+          {% if school.get('city') %}<span>📍 {{ school.city }}</span>{% endif %}
+          {% if school.get('tuition_range') %}<span>💰 {{ school.tuition_range }}</span>{% endif %}
+          {% if school.get('batch') %}<span>📝 {{ school.batch }}</span>{% endif %}
+        </div>
+      </div>
+
+      {# ── 区块B: 就业保障 ── #}
+      {% set vs = school.get('vocational_stats', {}) %}
+      {% set wc = school.get('work_condition', {}) %}
+      <div class="school-card-section">
+        <div class="sec-title">
+          <span class="sec-icon sec-icon-employment">💼</span> 就业保障
+        </div>
+        <div class="data-row">
+          {% if vs.get('soe_employment_rate') %}
+            <div class="data-item">
+              <span class="data-label">国企就业率</span>
+              <span class="data-value highlight">{{ vs.soe_employment_rate }}%</span>
+            </div>
+          {% endif %}
+          {% if vs.get('order_class_info') %}
+            <div class="data-item">
+              <span class="data-label">订单班</span>
+              <span class="data-value">{{ vs.order_class_info }}</span>
+            </div>
+          {% endif %}
+          {% if wc and wc.get('diploma_salary_range') %}
+            <div class="data-item">
+              <span class="data-label">薪资参考</span>
+              <span class="data-value">{{ wc.diploma_salary_range }}</span>
+            </div>
+          {% endif %}
+        </div>
+        {% if vs.get('top_employers') %}
+          <div class="employer-tags">
+            {% set employers = vs.top_employers %}
+            {% if employers is string %}
+              {% for emp in employers.replace('、', ',').replace('，', ',').split(',') %}
+                {% set emp = emp.strip() %}
+                {% if emp %}<span class="employer-tag">{{ emp }}</span>{% endif %}
+              {% endfor %}
+            {% elif employers is iterable %}
+              {% for emp in employers %}
+                <span class="employer-tag">{{ emp }}</span>
+              {% endfor %}
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+
+      {# ── 区块C: 专升本通道 ── #}
+      <div class="school-card-section">
+        <div class="sec-title">
+          <span class="sec-icon sec-icon-upskill">📖</span> 专升本通道
+        </div>
+        <div class="data-row">
+          {% if vs.get('zhuanshengben_rate') %}
+            <div class="data-item">
+              <span class="data-label">升本率</span>
+              <span class="data-value highlight">{{ vs.zhuanshengben_rate }}%</span>
+            </div>
+          {% endif %}
+          {% set jps = school.get('joint_programs', []) %}
+          {% if jps %}
+            <div class="data-item">
+              <span class="data-label">专本贯通</span>
+              <span class="data-value">{{ jps|length }}个项目</span>
+            </div>
+          {% endif %}
+        </div>
+        {# 对接本科院校 #}
+        {% if jps %}
+          {% for jp in jps[:3] %}
+            <div class="sub-item">
+              {{ jp.get('bachelor_school_name', '') }}
+              {% if jp.get('major_name') %} · {{ jp.major_name }}{% endif %}
+              {% if jp.get('annual_quota') %} ({{ jp.annual_quota }}人){% endif %}
+            </div>
+          {% endfor %}
+          {% if jps|length > 3 %}
+            <div class="sub-item" style="color:var(--text-muted);">… 还有 {{ jps|length - 3 }} 个项目</div>
+          {% endif %}
+        {% elif not vs.get('zhuanshengben_rate') %}
+          <div class="sub-item" style="color:var(--text-muted);">暂无专本贯通数据</div>
+        {% endif %}
+      </div>
+
+      {# ── 区块D: 实习与校企 ── #}
+      <div class="school-card-section">
+        <div class="sec-title">
+          <span class="sec-icon sec-icon-intern">🏭</span> 实习与校企
+        </div>
+        {% set internships = school.get('internships', []) %}
+        {% set partnerships = school.get('employment_partnerships', []) %}
+
+        {% if internships %}
+          {% for intern in internships[:3] %}
+            <div class="sub-item">
+              <strong>{{ intern.get('enterprise_name', '') }}</strong>
+              {% if intern.get('annual_interns') %} · {{ intern.annual_interns }}人/年{% endif %}
+              {% if intern.get('hire_rate') %} · 转就业率 {{ intern.hire_rate }}%{% endif %}
+              {% if intern.get('cooperation_type') %} · {{ intern.cooperation_type }}{% endif %}
+            </div>
+          {% endfor %}
+          {% if internships|length > 3 %}
+            <div class="sub-item" style="color:var(--text-muted);">… 还有 {{ internships|length - 3 }} 个基地</div>
+          {% endif %}
+        {% endif %}
+
+        {% if partnerships %}
+          {% for ep in partnerships[:2] %}
+            <div class="sub-item">
+              <strong>{{ ep.get('enterprise_name', '') }}</strong>
+              {% if ep.get('project_type') %} · {{ ep.project_type }}{% endif %}
+              {% if ep.get('is_strategic') %} · 🔥 战略合作{% endif %}
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        {% if not internships and not partnerships %}
+          <div class="sub-item" style="color:var(--text-muted);">暂无校企合作数据</div>
+        {% endif %}
+      </div>
+
+      {# ── 区块E: 出路推荐 ── #}
+      <div class="school-card-section">
+        <div class="sec-title">
+          <span class="sec-icon sec-icon-path">🚀</span> 出路推荐
+        </div>
+        {% set career_ps = school.get('career_paths', []) %}
+        {% if career_ps %}
+          {% for cp in career_ps[:2] %}
+            <div class="sub-item">
+              <strong>{{ cp.get('path_name', '') }}</strong>
+              {% if cp.get('path_category') %} · {{ cp.path_category }}{% endif %}
+              {% if cp.get('risk_level') %}
+                {% set rl = cp.risk_level %}
+                {% if rl == '低' %}🟢{% elif rl == '中' %}🟡{% elif rl == '中高' %}🟠{% else %}🔴{% endif %}
+                {{ rl }}风险
+              {% endif %}
+              {% if cp.get('success_rate_hint') %} · {{ cp.success_rate_hint }}{% endif %}
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        {# 参军路径提示 #}
+        {% if vs.get('military_enlist_annual') %}
+          <div class="sub-item">
+            🎖️ 年度征兵: {{ vs.military_enlist_annual }}
+          </div>
+        {% endif %}
+
+        {% if not career_ps and not vs.get('military_enlist_annual') %}
+          <div class="sub-item" style="color:var(--text-muted);">暂无特定路径数据</div>
+        {% endif %}
+      </div>
+
+      {# ── 区块F: 录取参考 ── #}
+      <div class="school-card-section">
+        <div class="sec-title">
+          <span class="sec-icon sec-icon-admit">📊</span> 录取参考
+        </div>
+        <div class="data-row">
+          {% if school.get('batch') %}
+            <div class="data-item">
+              <span class="data-label">批次</span>
+              <span class="data-value">{{ school.batch }}</span>
+            </div>
+          {% endif %}
+          {% if school.get('min_rank') %}
+            <div class="data-item">
+              <span class="data-label">最低位次</span>
+              <span class="data-value">{{ school.min_rank }}</span>
+            </div>
+          {% endif %}
+          {% if school.get('quota') %}
+            <div class="data-item">
+              <span class="data-label">招生名额</span>
+              <span class="data-value">{{ school.quota }}</span>
+            </div>
+          {% endif %}
+          {% if school.get('probability') %}
+            <div class="data-item">
+              <span class="data-label">录取概率</span>
+              <span class="data-value highlight">{{ school.probability }}%</span>
+            </div>
+          {% endif %}
+          {% if school.get('quality_score') %}
+            <div class="data-item">
+              <span class="data-label">综合评分</span>
+              <span class="data-value" style="color:var(--accent);font-weight:700;">{{ school.quality_score }}</span>
+            </div>
+          {% endif %}
+        </div>
+        {% if school.get('reasons') %}
+          {% for reason in school.reasons %}
+            <div class="sub-item">{{ reason }}</div>
+          {% endfor %}
+        {% endif %}
+      </div>
+
+    </div><!-- /school-card -->
+    {% endfor %}
+
+  {% endif %}
+{% endfor %}
+
+<div class="section-divider"></div>
+{% endif %}
+
+<!-- ═══════════════════════════════════════════════════════════
+     5. 逆袭路径详解 (7步时间轴)
+     ═══════════════════════════════════════════════════════════ -->
+{% if career_paths %}
+<div class="section-title"><span class="icon">🪜</span> 逆袭路径详解</div>
+
+{% for cp in career_paths %}
+<div class="card" style="margin:8px 12px;">
+  <div style="padding:12px 14px;border-bottom:1px solid var(--border);">
+    <div style="font-size:14px;font-weight:700;color:var(--primary);">
+      {{ cp.get('path_name', '') }}
+    </div>
+    <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">
+      {{ cp.get('path_category', '') }}
+      {% if cp.get('risk_level') %}
+        · 风险:
+        {% set rl = cp.risk_level %}
+        {% if rl == '低' %}🟢{% elif rl == '中' %}🟡{% elif rl == '中高' %}🟠{% else %}🔴{% endif %}
+        {{ rl }}
+      {% endif %}
+      {% if cp.get('success_rate_hint') %} · {{ cp.success_rate_hint }}{% endif %}
+      {% if cp.get('expected_outcome') %} · 预期: {{ cp.expected_outcome }}{% endif %}
+    </div>
+  </div>
+
+  {% set steps = cp.get('steps', []) %}
+  {% if steps %}
+  <div class="path-steps" style="padding:8px 14px 14px;">
+    {% for step in steps %}
+    <div class="path-step">
+      <div class="path-step-num">{{ loop.index }}</div>
+      <div class="path-step-content">
+        <div class="path-title">
+          {% if step is mapping %}
+            {{ step.get('title', step.get('step', step.get('name', '步骤 ' ~ loop.index))) }}
+          {% else %}
+            {{ step }}
+          {% endif %}
+        </div>
+        {% if step is mapping and step.get('description') %}
+          <div class="path-desc">{{ step.description }}</div>
+        {% elif step is mapping and step.get('detail') %}
+          <div class="path-desc">{{ step.detail }}</div>
+        {% endif %}
+        {% if step is mapping and step.get('time') %}
+          <div class="path-desc" style="color:var(--accent);">⏱ {{ step.time }}</div>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endfor %}
+
+<div class="section-divider"></div>
+{% endif %}
+
+<!-- ═══════════════════════════════════════════════════════════
+     6. 倒班逃逸分析区域
+     ═══════════════════════════════════════════════════════════ -->
+{% if shift_risk %}
+<div class="section-title"><span class="icon">⚠️</span> 倒班风险分析</div>
+
+{% for sr in shift_risk %}
+<div class="shift-card">
+  <div class="shift-header">
+    <span class="shift-major">
+      {{ sr.get('major_category', sr.get('major', sr.get('name', '未知专业'))) }}
+    </span>
+    {% set level = sr.get('shift_work_level', sr.get('level', '')) %}
+    {% if level %}
+      {% set level_class = 'level-高危' if '高危' in level else ('level-中高风险' if '中高' in level else ('level-中低风险' if '中低' in level else 'level-低风险')) %}
+      <span class="shift-badge {{ level_class }}">
+        {% if '高危' in level %}🔴{% elif '中高' in level %}🟠{% elif '中低' in level %}🟡{% else %}🟢{% endif %}
+        {{ level }}
+      </span>
+    {% endif %}
+  </div>
+  <div class="shift-detail">
+    {% if sr.get('work_environment') %}
+      <div>🏢 工作环境: {{ sr.work_environment }}</div>
+    {% endif %}
+    {% if sr.get('physical_demand') %}
+      <div>💪 体力要求: {{ sr.physical_demand }}</div>
+    {% endif %}
+    {% if sr.get('health_risk') %}
+      <div>🏥 健康风险: {{ sr.health_risk }}</div>
+    {% endif %}
+    {% if sr.get('diploma_salary_range') %}
+      <div>💰 专科薪资: {{ sr.diploma_salary_range }}</div>
+    {% endif %}
+    {% if sr.get('bachelor_salary_range') %}
+      <div>📈 升本后薪资: {{ sr.bachelor_salary_range }}</div>
+    {% endif %}
+    {% if sr.get('master_salary_range') %}
+      <div>🎓 硕士薪资: {{ sr.master_salary_range }}</div>
+    {% endif %}
+  </div>
+</div>
+{% endfor %}
+
+<div class="section-divider"></div>
+{% endif %}
+
+<!-- ═══════════════════════════════════════════════════════════
+     7. 数据溯源 & 免责声明
+     ═══════════════════════════════════════════════════════════ -->
+<div class="section-title"><span class="icon">📋</span> 数据溯源</div>
+<div class="report-footer">
+  {% if metadata %}
+  <h4>报告元数据</h4>
+  <div class="meta-grid">
+    <span class="meta-label">报告版本</span>
+    <span class="meta-value">{{ metadata.get('version', '—') }}</span>
+
+    <span class="meta-label">数据库版本</span>
+    <span class="meta-value">{{ metadata.get('db_version', '—') }}</span>
+
+    <span class="meta-label">生成时间</span>
+    <span class="meta-value">{{ metadata.get('generated_at', '—') }}</span>
+
+    {% if metadata.get('data_year') %}
+    <span class="meta-label">数据年份</span>
+    <span class="meta-value">{{ metadata.data_year }}</span>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <div class="disclaimer">
+    <strong>⚠️ 免责声明</strong><br>
+    本报告由专科出路分析系统自动生成，数据来源包括省级教育考试院公示数据、教育厅公示校企合作项目、
+    院校官方就业质量报告等公开信息。报告中录取概率基于历史位次加权计算，仅供填报参考，不构成任何
+    录取承诺。专升本率、就业率等数据可能因统计口径不同而存在偏差，请以院校官方最新发布为准。
+    参军路径以当年征兵政策为准，倒班风险评级基于专业大类统计特征，个体岗位可能存在差异。
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     8. 审查结果 (可选)
+     ═══════════════════════════════════════════════════════════ -->
+{% if audit_result %}
+<div class="audit-card">
+  <div class="audit-title">🔍 内容审查结果</div>
+  {% if audit_result is mapping %}
+    {% if audit_result.get('status') %}
+      <div>状态: {{ audit_result.status }}</div>
+    {% endif %}
+    {% if audit_result.get('issues') %}
+      <div style="margin-top:4px;">
+        <strong>发现问题:</strong>
+        {% if audit_result.issues is iterable and audit_result.issues is not string %}
+          <ul style="margin:4px 0 0 16px;">
+            {% for issue in audit_result.issues %}
+              <li>{{ issue }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          {{ audit_result.issues }}
+        {% endif %}
+      </div>
+    {% endif %}
+    {% if audit_result.get('warnings') %}
+      <div style="margin-top:4px;">
+        <strong>警告:</strong>
+        {% if audit_result.warnings is iterable and audit_result.warnings is not string %}
+          <ul style="margin:4px 0 0 16px;">
+            {% for w in audit_result.warnings %}
+              <li>{{ w }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          {{ audit_result.warnings }}
+        {% endif %}
+      </div>
+    {% endif %}
+    {% if audit_result.get('passed') is not none %}
+      <div style="margin-top:4px;font-weight:700;color:{% if audit_result.passed %}var(--trust){% else %}var(--risk){% endif %};">
+        {% if audit_result.passed %}✅ 审查通过{% else %}❌ 审查未通过{% endif %}
+      </div>
+    {% endif %}
+  {% else %}
+    {{ audit_result }}
+  {% endif %}
+</div>
+{% endif %}
+
+</body>
+</html>

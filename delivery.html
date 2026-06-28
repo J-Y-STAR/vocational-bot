@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>专科压线考生出路报告 — 填表</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: #f0f4f8;
+    color: #333;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  /* 头部 */
+  .header {
+    text-align: center;
+    padding: 24px 16px 16px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a73e8;
+    margin-bottom: 4px;
+  }
+  .header p {
+    font-size: 13px;
+    color: #888;
+  }
+
+  /* 表单卡片 */
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e8f0fe;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-title .icon { font-size: 18px; }
+
+  /* 表单行 */
+  .form-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .form-row > * { flex: 1; }
+
+  /* 表单组 */
+  .form-group {
+    margin-bottom: 14px;
+  }
+  .form-group:last-child { margin-bottom: 0; }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 4px;
+  }
+  .form-group .hint {
+    font-size: 11px;
+    color: #999;
+    font-weight: 400;
+    margin-left: 4px;
+  }
+
+  /* 输入框 */
+  input[type="text"],
+  input[type="number"],
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 15px;
+    border: 1.5px solid #dde;
+    border-radius: 8px;
+    background: #fafbfc;
+    color: #333;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 3px rgba(26,115,232,0.1);
+    background: #fff;
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+  }
+
+  /* 多选 chips */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    padding: 6px 14px;
+    font-size: 13px;
+    border: 1.5px solid #dde;
+    border-radius: 20px;
+    background: #fafbfc;
+    color: #555;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .chip.active {
+    background: #1a73e8;
+    color: #fff;
+    border-color: #1a73e8;
+  }
+  .chip:active { transform: scale(0.96); }
+
+  /* Radio 按钮组 */
+  .radio-group {
+    display: flex;
+    gap: 8px;
+  }
+  .radio-btn {
+    flex: 1;
+    text-align: center;
+    padding: 9px 8px;
+    font-size: 13px;
+    border: 1.5px solid #dde;
+    border-radius: 8px;
+    background: #fafbfc;
+    color: #555;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s;
+  }
+  .radio-btn.active {
+    background: #1a73e8;
+    color: #fff;
+    border-color: #1a73e8;
+  }
+  .radio-btn:active { transform: scale(0.97); }
+
+  /* 提交按钮 */
+  .submit-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+  }
+  .submit-btn:active { transform: scale(0.98); }
+  .submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  /* 加载动画 */
+  .loading {
+    display: none;
+    text-align: center;
+    padding: 20px;
+  }
+  .loading.show { display: block; }
+  .spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid #e0e0e0;
+    border-top-color: #1a73e8;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 12px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* 结果 */
+  .result {
+    display: none;
+    background: #e8f5e9;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin-top: 12px;
+  }
+  .result.show { display: block; }
+  .result .check { font-size: 36px; margin-bottom: 8px; }
+  .result a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 24px;
+    background: #2e7d32;
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .result a:active { transform: scale(0.97); }
+
+  .error-msg {
+    display: none;
+    background: #fce4ec;
+    border-radius: 12px;
+    padding: 16px;
+    color: #c62828;
+    font-size: 14px;
+    margin-top: 12px;
+    text-align: center;
+  }
+  .error-msg.show { display: block; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    color: #bbb;
+    font-size: 11px;
+    padding: 24px 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 头部 -->
+  <div class="header">
+    <h1>📋 专科压线考生出路报告</h1>
+    <p>填写信息，获取专属志愿填报建议</p>
+  </div>
+
+  <!-- 表单 -->
+  <form id="delivery-form">
+
+    <!-- 基本信息 -->
+    <div class="card">
+      <div class="card-title"><span class="icon">📌</span> 基本信息</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>省份 <span class="hint">*必填</span></label>
+          <select name="province" id="province" required>
+            <option value="">请选择省份</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>科类 <span class="hint">*必填</span></label>
+          <select name="category" id="category" required>
+            <option value="">请选择科类</option>
+            <option value="物理类">物理类</option>
+            <option value="历史类">历史类</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>高考分数</label>
+          <input type="number" name="score" id="score" placeholder="例: 380" min="0" max="750" inputmode="numeric">
+        </div>
+        <div class="form-group">
+          <label>专科位次 <span class="hint">核心字段</span></label>
+          <input type="number" name="rank_zk" id="rank_zk" placeholder="例: 280000" min="0" inputmode="numeric">
+        </div>
+      </div>
+    </div>
+
+    <!-- 选科与意向 -->
+    <div class="card">
+      <div class="card-title"><span class="icon">📐</span> 选科 <span class="hint">可多选</span></div>
+      <div class="chips" id="subjects-chips">
+        <span class="chip" data-value="物理">物理</span>
+        <span class="chip" data-value="化学">化学</span>
+        <span class="chip" data-value="生物">生物</span>
+        <span class="chip" data-value="历史">历史</span>
+        <span class="chip" data-value="地理">地理</span>
+        <span class="chip" data-value="政治">政治</span>
+      </div>
+      <input type="hidden" name="subjects" id="subjects-input">
+    </div>
+
+    <!-- 意向 -->
+    <div class="card">
+      <div class="card-title"><span class="icon">🎯</span> 意向偏好</div>
+
+      <div class="form-group">
+        <label>意向城市 <span class="hint">多个用逗号分隔</span></label>
+        <input type="text" name="preferred_cities" id="preferred_cities" placeholder="例: 广州, 深圳, 成都">
+      </div>
+
+      <div class="form-group">
+        <label>意向专业 <span class="hint">多个用逗号分隔</span></label>
+        <input type="text" name="preferred_majors" id="preferred_majors" placeholder="例: 计算机, 护理, 电气自动化">
+      </div>
+    </div>
+
+    <!-- 升学与参军 -->
+    <div class="card">
+      <div class="card-title"><span class="icon">📈</span> 升学规划</div>
+
+      <div class="form-group">
+        <label>是否考虑专升本？</label>
+        <div class="radio-group" id="upskill-group">
+          <span class="radio-btn active" data-value="都可以">都可以</span>
+          <span class="radio-btn" data-value="是">是</span>
+          <span class="radio-btn" data-value="否">否</span>
+        </div>
+        <input type="hidden" name="want_upskill" id="want_upskill" value="都可以">
+      </div>
+
+      <div class="form-group">
+        <label>是否考虑参军？</label>
+        <div class="radio-group" id="enlist-group">
+          <span class="radio-btn" data-value="否">否</span>
+          <span class="radio-btn" data-value="是">是</span>
+          <span class="radio-btn active" data-value="视力问题">视力问题</span>
+        </div>
+        <input type="hidden" name="want_enlist" id="want_enlist" value="视力问题">
+      </div>
+    </div>
+
+    <!-- 行业与预算 -->
+    <div class="card">
+      <div class="card-title"><span class="icon">💼</span> 就业偏好</div>
+
+      <div class="form-group">
+        <label>意向行业</label>
+        <input type="text" name="preferred_industry" id="preferred_industry" placeholder="例: 制造业, 信息技术, 医疗健康">
+      </div>
+
+      <div class="form-group">
+        <label>学费预算 <span class="hint">元/年</span></label>
+        <input type="text" name="budget" id="budget" placeholder="例: 10000 或 1万以内" inputmode="text">
+      </div>
+    </div>
+
+    <!-- 提交 -->
+    <button type="submit" class="submit-btn" id="submit-btn">
+      🔍 生成出路报告
+    </button>
+  </form>
+
+  <!-- 加载 -->
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+    <p style="color:#666;font-size:14px;">正在分析您的志愿方案...</p>
+    <p style="color:#999;font-size:12px;margin-top:4px;">匹配院校 > 挂载数据 > 生成报告</p>
+  </div>
+
+  <!-- 错误 -->
+  <div class="error-msg" id="error-msg"></div>
+
+  <!-- 结果 -->
+  <div class="result" id="result">
+    <div class="check">✅</div>
+    <p style="font-weight:600;color:#2e7d32;margin-bottom:4px;">报告生成成功！</p>
+    <p style="font-size:13px;color:#555;" id="result-info"></p>
+    <a href="#" id="report-link" target="_blank">📄 查看报告</a>
+  </div>
+
+  <div class="footer">
+    vocational-bot v0.2 · 专科压线考生出路报告
+  </div>
+
+</div>
+
+<script>
+// ── 省份列表 ──
+const PROVINCES = [
+  "北京", "天津", "河北", "山西", "内蒙古",
+  "辽宁", "吉林", "黑龙江",
+  "上海", "江苏", "浙江", "安徽", "福建", "江西", "山东",
+  "河南", "湖北", "湖南", "广东", "广西", "海南",
+  "重庆", "四川", "贵州", "云南", "西藏",
+  "陕西", "甘肃", "青海", "宁夏", "新疆"
+];
+
+// ── 初始化省份下拉 ──
+(function initProvinces() {
+  const sel = document.getElementById('province');
+  PROVINCES.forEach(p => {
+    const opt = document.createElement('option');
+    opt.value = p;
+    opt.textContent = p;
+    sel.appendChild(opt);
+  });
+})();
+
+// ── 多选 chips ──
+document.querySelectorAll('.chips').forEach(group => {
+  const hiddenInput = document.getElementById(group.id.replace('-chips', '-input'));
+  const chips = group.querySelectorAll('.chip');
+
+  function updateHidden() {
+    const selected = [];
+    chips.forEach(c => { if (c.classList.contains('active')) selected.push(c.dataset.value); });
+    hiddenInput.value = selected.join(',');
+  }
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chip.classList.toggle('active');
+      updateHidden();
+    });
+  });
+});
+
+// ── Radio 按钮组 ──
+document.querySelectorAll('.radio-group').forEach(group => {
+  const hiddenInput = document.getElementById(group.id.replace('-group', ''));
+  const btns = group.querySelectorAll('.radio-btn');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      hiddenInput.value = btn.dataset.value;
+    });
+  });
+});
+
+// ── 表单提交 ──
+const form = document.getElementById('delivery-form');
+const loading = document.getElementById('loading');
+const errorMsg = document.getElementById('error-msg');
+const result = document.getElementById('result');
+const submitBtn = document.getElementById('submit-btn');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  // 验证必填
+  const province = document.getElementById('province').value;
+  const category = document.getElementById('category').value;
+  const score = document.getElementById('score').value;
+  const rankZk = document.getElementById('rank_zk').value;
+
+  if (!province || !category) {
+    showError('请填写省份和科类');
+    return;
+  }
+  if (!score && !rankZk) {
+    showError('请至少填写「高考分数」或「专科位次」其中之一');
+    return;
+  }
+
+  // UI 切换
+  submitBtn.disabled = true;
+  loading.classList.add('show');
+  errorMsg.classList.remove('show');
+  result.classList.remove('show');
+
+  try {
+    const formData = new FormData(form);
+    const resp = await fetch('/api/generate', {
+      method: 'POST',
+      body: formData,
+    });
+
+    const data = await resp.json();
+
+    if (!resp.ok || data.error) {
+      showError(data.detail || data.error || '请求失败');
+      return;
+    }
+
+    // 显示结果
+    document.getElementById('result-info').textContent =
+      `匹配 ${data.school_count} 所院校 · ${data.profile_summary}`;
+    document.getElementById('report-link').href = data.report_url;
+    result.classList.add('show');
+
+  } catch (err) {
+    showError('网络错误：无法连接到服务器。请确认服务已启动 (localhost:8005)');
+  } finally {
+    loading.classList.remove('show');
+    submitBtn.disabled = false;
+  }
+});
+
+function showError(msg) {
+  errorMsg.textContent = '⚠️ ' + msg;
+  errorMsg.classList.add('show');
+  result.classList.remove('show');
+}
+</script>
+
+</body>
+</html>
