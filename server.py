@@ -26,7 +26,7 @@ from engine.config import PORT, REPORT_DIR
 from engine.profile import StudentProfile
 from engine.matcher import match_vocational_schools
 from engine.enricher import enrich_vocational_schools
-from engine.report_gen import generate_vocational_report
+from engine.report_gen import generate_vocational_report, save_report
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelname)s: %(message)s")
 logger = logging.getLogger("server")
@@ -127,7 +127,8 @@ async def api_generate(
 
         # 流水线 Step 3: 生成报告
         logger.info("Step 3/3: 生成 HTML 报告...")
-        report_path = generate_vocational_report(profile, enriched)
+        report_html = generate_vocational_report(profile, matches, enriched)
+        report_path = save_report(report_html, profile)
         report_url = f"/reports/{report_path.name}"
 
         logger.info("报告已生成: %s", report_url)
